@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a97a88055787e458975a323844719c, type: 3}
+  m_Name: FungusShield
+  m_EditorClassIdentifier: 
+  UpgradeId: fungus_shield
+  ItemName: Escudo Hongo
+  Description: "Talism\xE1n protector que disminuye a la mitad el da\xF1o que recibe
+    el \xE1rbol. Funcionar\xE1 siempre que est\xE9 equipado en el \xE1rbol, pierde
+    efecto si los enemigos lo roban."
+  Icon: {fileID: 21300000, guid: 4f9a04c8b63eeaf4da860d9536fb7df0, type: 3}
+  Price: 50
+  RequiredUnlockedLevel: 2
