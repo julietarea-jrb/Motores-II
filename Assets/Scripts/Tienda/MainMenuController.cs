@@ -1,151 +1,101 @@
-using System.Collections.Generic;
-using TMPro;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
 {
-    [Header("Escena de Gameplay")]
-    [SerializeField] private string _gameplaySceneName = "GameplayScene";
+    private bool _quitConfirmed = false;
 
-    [Header("HUD Currency")]
-    [SerializeField] private TMP_Text _coinsText;
-
-    [Header("Submenús")]
-    [SerializeField] private GameObject _levelSelectorPanel;
-    [SerializeField] private GameObject _shopPanel;
-    [SerializeField] private GameObject _optionsPanel;
-
-    [Header("Selector de Niveles")]
-    [SerializeField] private List<LevelData> _availableLevels;
-    [SerializeField] private List<Button> _levelButtons;
-
-    [Header("Tienda (Scroll View Content)")]
-    [SerializeField] private List<ShopItemData> _shopCatalog;
-    [SerializeField] private Transform _shopContentParent;
-    [SerializeField] private ShopItemCardUI _shopCardPrefab;
-
-    private readonly List<ShopItemCardUI> _spawnedCards = new List<ShopItemCardUI>();
-
-    private void Start()
+    private void OnEnable()
     {
-        CloseAllSubmenus();
-        RefreshCoinsUI(GameProgressManager.Instance != null ? GameProgressManager.Instance.Coins : 0);
-        SetupLevelButtons();
-        BuildShopUI();
+        Application.wantsToQuit += OnWantsToQuit;
+    }
+
+    private void OnDisable()
+    {
+        Application.wantsToQuit -= OnWantsToQuit;
+    }
+
+    public void SolicitarBorrarDatos()
+    {
+        if (ConfirmationPopupUI.Instance == null)
+        {
+            EjecutarBorradoDeDatos();
+            return;
+        }
+
+        ConfirmationPopupUI.Instance.ShowConfirmation(
+            "Borrar Datos de Juego",
+            "¿Estás seguro? Se eliminarán todas tus monedas, mejoras y niveles desbloqueados. Esta acción no se puede deshacer.",
+            onConfirm: EjecutarBorradoDeDatos,
+            confirmLabel: "Borrar todo",
+            cancelLabel: "Cancelar"
+        );
+    }
+
+    private void EjecutarBorradoDeDatos()
+    {
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
 
         if (GameProgressManager.Instance != null)
-            GameProgressManager.Instance.OnCoinsChanged += RefreshCoinsUI;
-    }
-
-    private void OnDestroy()
-    {
-        if (GameProgressManager.Instance != null)
-            GameProgressManager.Instance.OnCoinsChanged -= RefreshCoinsUI;
-    }
-
-    private void RefreshCoinsUI(int currentCoins)
-    {
-        if (_coinsText != null)
-            _coinsText.text = $"Monedas: {currentCoins}";
-
-        foreach (var card in _spawnedCards)
-            card.RefreshState();
-    }
-
-
-    public void OpenLevelSelector()
-    {
-        CloseAllSubmenus();
-        SetupLevelButtons();
-        if (_levelSelectorPanel != null) _levelSelectorPanel.SetActive(true);
-    }
-
-    public void OpenShop()
-    {
-        CloseAllSubmenus();
-        BuildShopUI();
-        if (_shopPanel != null) _shopPanel.SetActive(true);
-    }
-
-    public void OpenOptions()
-    {
-        CloseAllSubmenus();
-        if (_optionsPanel != null) _optionsPanel.SetActive(true);
-    }
-
-    public void CloseAllSubmenus()
-    {
-        if (_levelSelectorPanel != null) _levelSelectorPanel.SetActive(false);
-        if (_shopPanel != null) _shopPanel.SetActive(false);
-        if (_optionsPanel != null) _optionsPanel.SetActive(false);
-    }
-
-
-    private void SetupLevelButtons()
-    {
-        int unlockedLevel = GameProgressManager.Instance != null
-            ? GameProgressManager.Instance.HighestUnlockedLevel
-            : 1;
-
-        for (int i = 0; i < _levelButtons.Count; i++)
         {
-            if (i >= _availableLevels.Count)
-            {
-                _levelButtons[i].gameObject.SetActive(false);
-                continue;
-            }
-
-            LevelData level = _availableLevels[i];
-            Button btn = _levelButtons[i];
-
-            btn.interactable = level.LevelNumber <= unlockedLevel;
-            btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(() => SelectAndPlayLevel(level));
+            Destroy(GameProgressManager.Instance.gameObject);
         }
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    public void SelectAndPlayLevel(LevelData level)
+    public void SolicitarCompraTienda(string itemName, int price, Action onPurchaseSuccess)
     {
-        LevelSelection.SelectedLevel = level;
-        SceneManager.LoadScene(_gameplaySceneName);
-    }
-
-
-    private void BuildShopUI()
-    {
-        if (_shopContentParent == null || _shopCardPrefab == null)
+        if (ConfirmationPopupUI.Instance == null)
+        {
+            onPurchaseSuccess?.Invoke();
             return;
-
-        foreach (Transform child in _shopContentParent)
-            Destroy(child.gameObject);
-
-        _spawnedCards.Clear();
-
-        int unlockedLevel = GameProgressManager.Instance != null
-            ? GameProgressManager.Instance.HighestUnlockedLevel
-            : 1;
-
-        foreach (ShopItemData item in _shopCatalog)
-        {
-            if (item.RequiredUnlockedLevel > unlockedLevel)
-                continue;
-
-            ShopItemCardUI card = Instantiate(_shopCardPrefab, _shopContentParent);
-            card.Setup(item, HandleBuyItem);
-            _spawnedCards.Add(card);
         }
+
+        ConfirmationPopupUI.Instance.ShowConfirmation(
+            "Confirmar Compra",
+            $"¿Deseas comprar {itemName} por {price} monedas?",
+            onConfirm: () => onPurchaseSuccess?.Invoke(),
+            confirmLabel: "Comprar",
+            cancelLabel: "Cancelar"
+        );
     }
 
-    private void HandleBuyItem(ShopItemData item)
+    public void SolicitarCerrarJuego()
     {
-        if (GameProgressManager.Instance == null)
-            return;
-
-        if (GameProgressManager.Instance.TryBuyUpgrade(item.UpgradeId, item.Price))
+        if (ConfirmationPopupUI.Instance == null)
         {
-            RefreshCoinsUI(GameProgressManager.Instance.Coins);
+            ConfirmarCierre();
+            return;
         }
+
+        ConfirmationPopupUI.Instance.ShowConfirmation(
+            "Salir del Juego",
+            "¿Seguro que deseas cerrar el juego?",
+            onConfirm: ConfirmarCierre,
+            confirmLabel: "Salir",
+            cancelLabel: "Quedarse"
+        );
+    }
+
+    private void ConfirmarCierre()
+    {
+        _quitConfirmed = true;
+        Application.Quit();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+
+    private bool OnWantsToQuit()
+    {
+        if (_quitConfirmed)
+            return true;
+
+        SolicitarCerrarJuego();
+        return false;
     }
 }

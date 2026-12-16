@@ -103,6 +103,8 @@ public class PlayerController : Entity, IShoot
 
     private void OnEnable()
     {
+        _inputs.EnableActions();
+
         if (_healthBar != null)
             AddObserver(_healthBar);
         else

@@ -14,7 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LevelNumber: 1
   LevelName: Nivel 1
+  IsTutorial: 0
   NextLevel: {fileID: 11400000, guid: 4e0ea9a4b24c1b743b8c917cdcb08633, type: 2}
-  Waves: []
+  Waves:
+  - TotalEnemiesToSpawn: 3
+    SpawnInterval: 5
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 80
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 20
+  - TotalEnemiesToSpawn: 4
+    SpawnInterval: 4.5
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 60
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 40
+  - TotalEnemiesToSpawn: 5
+    SpawnInterval: 3
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 70
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 30
   EnemyHealthMultiplier: 1
   CoinsReward: 50

@@ -18,6 +18,11 @@ public class LevelSelectController : MonoBehaviour
     [SerializeField] private TMP_Text _energyText;
     [SerializeField] private TMP_Text _noEnergyWarningText;
 
+    [Header("Pantalla de Carga")]
+    [SerializeField] private LevelLoadingScreen _loadingScreen;
+
+    private bool _isStartingLevel;
+
     private void Start()
     {
         Time.timeScale = 1f;
@@ -27,7 +32,7 @@ public class LevelSelectController : MonoBehaviour
 
         int unlockedLevel = GameProgressManager.Instance != null
             ? GameProgressManager.Instance.HighestUnlockedLevel
-            : PlayerPrefs.GetInt("HighestUnlockedLevel", 1);
+            : PlayerPrefs.GetInt("HighestUnlockedLevel", 0);
 
         for (int i = 0; i < _levelButtons.Count; i++)
         {
@@ -40,7 +45,7 @@ public class LevelSelectController : MonoBehaviour
             LevelData level = _levels[i];
             Button btn = _levelButtons[i];
 
-            btn.interactable = level.LevelNumber <= unlockedLevel;
+            btn.interactable = level.IsTutorial || level.LevelNumber <= unlockedLevel;
             btn.onClick.RemoveAllListeners();
             btn.onClick.AddListener(() => LoadLevel(level));
         }
@@ -84,7 +89,9 @@ public class LevelSelectController : MonoBehaviour
 
     public void LoadLevel(LevelData level)
     {
-        if (GameProgressManager.Instance != null)
+        if (_isStartingLevel) return;
+
+        if (!level.IsTutorial && GameProgressManager.Instance != null)
         {
             int cost = GameProgressManager.Instance.EnergyCostPerLevel;
             if (!GameProgressManager.Instance.TrySpendEnergy(cost))
@@ -98,12 +105,22 @@ public class LevelSelectController : MonoBehaviour
             }
         }
 
+        _isStartingLevel = true;
         LevelSelection.SelectedLevel = level;
-        SceneManager.LoadScene(_gameplaySceneName);
+
+        if (_loadingScreen != null)
+        {
+            _loadingScreen.LoadLevelScene(_gameplaySceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(_gameplaySceneName);
+        }
     }
 
     public void BackToMainMenu()
     {
+        if (_isStartingLevel) return;
         SceneManager.LoadScene(_mainMenuSceneName);
     }
 }

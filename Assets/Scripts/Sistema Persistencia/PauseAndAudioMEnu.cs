@@ -2,10 +2,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class PauseAndAudioMenu : MonoBehaviour
+public class PauseAndAudioMEnu : MonoBehaviour
 {
     [Header("Paneles")]
     [SerializeField] private GameObject _pausePanel;
+
+    [Header("Botones")]
+    [SerializeField] private Button _returnToMenuButton;
 
     [Header("Audio UI")]
     [SerializeField] private Slider _volumeSlider;
@@ -16,6 +19,15 @@ public class PauseAndAudioMenu : MonoBehaviour
 
     private float _volumeBeforeMute = 1f;
     private bool _isPaused;
+
+    private void Awake()
+    {
+        if (_returnToMenuButton != null)
+        {
+            _returnToMenuButton.onClick.RemoveAllListeners();
+            _returnToMenuButton.onClick.AddListener(SolicitarVolverAlMenu);
+        }
+    }
 
     private void Start()
     {
@@ -43,6 +55,9 @@ public class PauseAndAudioMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_returnToMenuButton != null)
+            _returnToMenuButton.onClick.RemoveListener(SolicitarVolverAlMenu);
+
         if (_volumeSlider != null)
             _volumeSlider.onValueChanged.RemoveListener(OnVolumeSliderChanged);
 
@@ -52,62 +67,76 @@ public class PauseAndAudioMenu : MonoBehaviour
 
     public void TogglePause()
     {
-        if (_isPaused)
-            ResumeGame();
-        else
-            PauseGame();
+        if (_isPaused) ResumeGame();
+        else PauseGame();
     }
 
     public void PauseGame()
     {
         _isPaused = true;
         Time.timeScale = 0f;
-
-        if (_pausePanel != null)
-            _pausePanel.SetActive(true);
+        if (_pausePanel != null) _pausePanel.SetActive(true);
     }
 
     public void ResumeGame()
     {
         _isPaused = false;
         Time.timeScale = 1f;
+        if (_pausePanel != null) _pausePanel.SetActive(false);
+    }
 
-        if (_pausePanel != null)
-            _pausePanel.SetActive(false);
+    public void SolicitarVolverAlMenu()
+    {
+        ConfirmationPopupUI popup = ConfirmationPopupUI.Instance;
+        if (popup == null)
+            popup = FindFirstObjectByType<ConfirmationPopupUI>(FindObjectsInactive.Include);
+
+        if (popup != null)
+        {
+            popup.gameObject.SetActive(true);
+            Canvas popupCanvas = popup.GetComponentInParent<Canvas>();
+            if (popupCanvas != null) popupCanvas.sortingOrder = 200;
+
+            popup.ShowConfirmation(
+                "Volver al Menú Principal",
+                "¿Seguro que quieres abandonar la partida actual? Perderás el progreso de este nivel.",
+                onConfirm: ReturnToMainMenu,
+                onCancel: null,
+                confirmLabel: "Salir al menú",
+                cancelLabel: "Seguir jugando"
+            );
+        }
+        else
+        {
+            ReturnToMainMenu();
+        }
     }
 
     public void ReturnToMainMenu()
     {
+        _isPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(_mainMenuSceneName);
     }
 
     private void OnVolumeSliderChanged(float value)
     {
-        if (value > 0.01f)
-            _volumeBeforeMute = value;
-
+        if (value > 0.01f) _volumeBeforeMute = value;
         ApplyVolume(value);
-
-        if (_muteToggle != null)
-            _muteToggle.SetIsOnWithoutNotify(value <= 0.001f);
+        if (_muteToggle != null) _muteToggle.SetIsOnWithoutNotify(value <= 0.001f);
     }
 
     private void OnMuteToggleChanged(bool isMuted)
     {
         float targetVolume = isMuted ? 0f : _volumeBeforeMute;
         ApplyVolume(targetVolume);
-
-        if (_volumeSlider != null)
-            _volumeSlider.SetValueWithoutNotify(targetVolume);
+        if (_volumeSlider != null) _volumeSlider.SetValueWithoutNotify(targetVolume);
     }
 
     private void ApplyVolume(float volume)
     {
         if (GameProgressManager.Instance != null)
-        {
             GameProgressManager.Instance.SetVolume(volume);
-        }
         else
         {
             AudioListener.volume = volume;

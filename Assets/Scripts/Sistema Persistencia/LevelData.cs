@@ -7,6 +7,7 @@ public class LevelData : ScriptableObject
     [Header("Identificación")]
     public int LevelNumber = 1;
     public string LevelName = "Nivel 1";
+    public bool IsTutorial = false;
     public LevelData NextLevel;
 
     [Header("Oleadas")]

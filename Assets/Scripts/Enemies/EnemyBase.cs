@@ -127,14 +127,12 @@ public abstract class EnemyBase : Entity, IFactoryProduct
         _playerIsDead = false;
         _hasReportedDeath = false;
 
-        // Limpia cualquier estado residual de posesión antes de resetear la vida
         RemovePossessionBonus();
         if (_possessionRenderers != null)
             SetPossessionVisual(false);
 
         ResetEntity();
 
-        // Escala la vida máxima según el multiplicador del nivel seleccionado
         if (LevelSelection.SelectedLevel != null && LevelSelection.SelectedLevel.EnemyHealthMultiplier > 1f)
         {
             int extraLife = Mathf.RoundToInt(MaxLife * (LevelSelection.SelectedLevel.EnemyHealthMultiplier - 1f));
@@ -149,6 +147,8 @@ public abstract class EnemyBase : Entity, IFactoryProduct
             AddObserver(_healthBar);
             _healthBar.OnNotify(new HealthData(CurrentLife, MaxLife));
         }
+
+        GetComponent<EnemyTutorialTag>()?.NotifySpawn();
     }
 
     private void OnPlayerDiedEvent(PlayerDiedEvent evt)
@@ -169,6 +169,7 @@ public abstract class EnemyBase : Entity, IFactoryProduct
 
     public override void Death()
     {
+        GetComponent<EnemyTutorialTag>()?.NotifyDeath();
         ReportRemovalFromBattle();
         ReturnInstanceToPool();
     }

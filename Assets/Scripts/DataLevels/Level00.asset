@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6275844b739262048a981bf611689d92, type: 3}
+  m_Name: Level00
+  m_EditorClassIdentifier: 
+  LevelNumber: 0
+  LevelName: Tutorial
+  IsTutorial: 1
+  NextLevel: {fileID: 11400000, guid: 29bed582f93732e4595e79891c01a9a9, type: 2}
+  Waves:
+  - TotalEnemiesToSpawn: 1
+    SpawnInterval: 4
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 100
+  - TotalEnemiesToSpawn: 1
+    SpawnInterval: 4
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 100
+  - TotalEnemiesToSpawn: 1
+    SpawnInterval: 4
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 6258678099646487228, guid: c14d7f7e5eaf15f4180562542e7fef90, type: 3}
+      Weight: 100
+  EnemyHealthMultiplier: 1
+  CoinsReward: 0

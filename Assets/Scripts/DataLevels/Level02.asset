@@ -12,9 +12,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6275844b739262048a981bf611689d92, type: 3}
   m_Name: Level02
   m_EditorClassIdentifier: 
-  LevelNumber: 1
-  LevelName: Nivel 1
+  LevelNumber: 2
+  LevelName: Nivel 2
+  IsTutorial: 0
   NextLevel: {fileID: 0}
-  Waves: []
+  Waves:
+  - TotalEnemiesToSpawn: 5
+    SpawnInterval: 4
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 60
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 30
+    - EnemyPrefab: {fileID: 6258678099646487228, guid: c14d7f7e5eaf15f4180562542e7fef90, type: 3}
+      Weight: 10
+  - TotalEnemiesToSpawn: 7
+    SpawnInterval: 3.7
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 50
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 20
+    - EnemyPrefab: {fileID: 6258678099646487228, guid: c14d7f7e5eaf15f4180562542e7fef90, type: 3}
+      Weight: 30
+  - TotalEnemiesToSpawn: 8
+    SpawnInterval: 3
+    EnemyWeights:
+    - EnemyPrefab: {fileID: 1183984506864154533, guid: 413e81185e55d7844877c9612b354f66, type: 3}
+      Weight: 30
+    - EnemyPrefab: {fileID: 6258678099646487228, guid: c14d7f7e5eaf15f4180562542e7fef90, type: 3}
+      Weight: 35
+    - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
+      Weight: 35
   EnemyHealthMultiplier: 1.5
   CoinsReward: 50

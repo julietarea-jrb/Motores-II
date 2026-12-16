@@ -23,6 +23,8 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private List<WaveData> _waves;
     [SerializeField] private EnemySpawner _spawner;
 
+    public bool IsPaused { get; set; }
+
     private LevelData _currentLevelData;
     private int _currentWaveIndex = 0;
     private int _enemiesRemainingToSpawn;
@@ -31,6 +33,9 @@ public class WaveManager : MonoBehaviour
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+        IsPaused = false;
+
         _currentLevelData = LevelSelection.SelectedLevel;
 
         if (_currentLevelData != null &&
@@ -60,8 +65,14 @@ public class WaveManager : MonoBehaviour
     {
         if (_currentWaveIndex >= _waves.Count)
         {
-            Debug.Log("¡Todas las hordas han sido completadas!");
-            EventManager.Trigger(new GameWonEvent());
+            if (_currentLevelData != null && _currentLevelData.IsTutorial)
+            {
+                EventManager.Trigger(new TutorialCompletedEvent());
+            }
+            else
+            {
+                EventManager.Trigger(new GameWonEvent());
+            }
             return;
         }
 
@@ -81,6 +92,9 @@ public class WaveManager : MonoBehaviour
     {
         while (_enemiesRemainingToSpawn > 0)
         {
+            while (IsPaused)
+                yield return null;
+
             EnemyBase spawnedEnemy = _spawner.SpawnRandomEnemy();
 
             if (spawnedEnemy != null)
@@ -88,22 +102,11 @@ public class WaveManager : MonoBehaviour
                 _enemiesRemainingToSpawn--;
                 _activeWaveEnemies.Add(spawnedEnemy);
 
-                Debug.Log(
-                    $"SPAWN OK | Por aparecer: {_enemiesRemainingToSpawn} | " +
-                    $"Vivos: {_activeWaveEnemies.Count}"
-                );
-
                 NotifyWaveUpdate();
-            }
-            else
-            {
-                Debug.LogWarning("SPAWN FALLIDO. Se volverá a intentar.");
             }
 
             yield return new WaitForSeconds(waveData.SpawnInterval);
         }
-
-        Debug.Log("TODOS LOS ENEMIGOS DE LA HORDA FUERON GENERADOS.");
     }
 
     private void OnEnemyKilled(EnemyKilledEvent eventData)
@@ -112,17 +115,10 @@ public class WaveManager : MonoBehaviour
 
         _activeWaveEnemies.RemoveWhere(e => e == null || e.IsDead || !e.gameObject.activeInHierarchy);
 
-        Debug.Log(
-            $"ENEMY KILLED | Por aparecer: {_enemiesRemainingToSpawn} | " +
-            $"Vivos: {_activeWaveEnemies.Count}"
-        );
-
         NotifyWaveUpdate();
 
         if (_enemiesRemainingToSpawn <= 0 && _activeWaveEnemies.Count == 0)
         {
-            Debug.Log("HORDA COMPLETADA");
-
             _currentWaveIndex++;
             StartNextWave();
         }

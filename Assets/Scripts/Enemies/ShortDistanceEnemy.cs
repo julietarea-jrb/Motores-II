@@ -22,6 +22,7 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
     private TalismanSystem _talismanSystem;
 
     private TalismanDefinition _targetTalisman;
+    private TalismanDefinition _stolenTalisman;
     private bool _hasStolenTalisman;
 
     public void Init(
@@ -39,6 +40,7 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
         ClearTarget();
 
         _targetTalisman = null;
+        _stolenTalisman = null;
         _hasStolenTalisman = false;
         _treeAttackTimer = 0f;
 
@@ -48,25 +50,29 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
     protected override INode BuildBehaviourTree()
     {
         return new SelectorNode(new List<INode>
-    {
-        new SequenceNode(new List<INode>
         {
-            new QuestionNode(() => _hasStolenTalisman),
-            new ActionNode(() => EscapeBehaviour())}),
+            new SequenceNode(new List<INode>
+            {
+                new QuestionNode(() => _hasStolenTalisman),
+                new ActionNode(() => EscapeBehaviour())
+            }),
 
-        new SequenceNode(new List<INode>
-        {
-            new QuestionNode(() => IsTreeInDetectionRange()),
-            new QuestionNode(() => HasTalismans()),
-            new ActionNode(() => ApproachAndSteal())}),
+            new SequenceNode(new List<INode>
+            {
+                new QuestionNode(() => IsTreeInDetectionRange()),
+                new QuestionNode(() => HasTalismans()),
+                new ActionNode(() => ApproachAndSteal())
+            }),
 
-        new SequenceNode(new List<INode>
-        {
-            new QuestionNode(() => IsTreeInDetectionRange()),
-            new QuestionNode(() => !HasTalismans()),
-            new ActionNode(() => AttackTreeBehaviour())}),
+            new SequenceNode(new List<INode>
+            {
+                new QuestionNode(() => IsTreeInDetectionRange()),
+                new QuestionNode(() => !HasTalismans()),
+                new ActionNode(() => AttackTreeBehaviour())
+            }),
 
-        new ActionNode(() => NodeState.Running)});
+            new ActionNode(() => NodeState.Running)
+        });
     }
 
     private bool HasTalismans()
@@ -110,17 +116,12 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
 
             tree.ConsumeEnergy(_treeAttackDamage);
 
-            Debug.Log(
-                "Valjean consumió " +
-                _treeAttackDamage +
-                " de energía del árbol."
-            );
-
             _treeAttackTimer = _treeAttackInterval;
         }
 
         return NodeState.Running;
     }
+
     private bool IsTreeInDetectionRange()
     {
         if (_energyTree == null || _talismanSystem == null)
@@ -134,14 +135,11 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
         return distance <= _treeDetectionRange;
     }
 
-    //ACERCAMIENTO Y ROBO 
-
     private NodeState ApproachAndSteal()
     {
         if (_energyTree == null || _talismanSystem == null)
             return NodeState.Failure;
 
-        //elegir un talismán solamente una vez;
         if (_targetTalisman == null)
         {
             _targetTalisman = _talismanSystem.GetTalismanToSteal();
@@ -157,19 +155,13 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
 
         if (distance <= _stealRange)
         {
-            bool stolen = _talismanSystem.RemoveTalisman(
-                _targetTalisman
-            );
+            bool stolen = _talismanSystem.RemoveTalisman(_targetTalisman);
 
             if (stolen)
             {
                 _hasStolenTalisman = true;
-
-                Debug.Log(
-                    "Valjean robó el talismán: " +
-                    _targetTalisman.TalismanName
-                );
-
+                _stolenTalisman = _targetTalisman;
+                EventManager.Trigger(new TalismanStolenEvent(_stolenTalisman));
                 return NodeState.Success;
             }
 
@@ -186,8 +178,6 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
         return NodeState.Running;
     }
 
-    //HUIDA :o
-
     private NodeState EscapeBehaviour()
     {
         if (_energyTree == null)
@@ -200,10 +190,9 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
 
         if (distance >= _escapeDistance)
         {
-            Debug.Log("Valjean escapó con el talismán.");
-
+            _stolenTalisman = null;
+            _hasStolenTalisman = false;
             ReturnToPoolWithoutDeath();
-
             return NodeState.Success;
         }
 
@@ -222,17 +211,20 @@ public class ShortDistanceEnemy : BehaviourTreeEnemy
 
     public override void Death()
     {
-        Debug.Log("Valjean murió");
+        if (_hasStolenTalisman && _stolenTalisman != null && _talismanSystem != null)
+        {
+            _talismanSystem.EquipTalisman(_stolenTalisman);
+            _stolenTalisman = null;
+            _hasStolenTalisman = false;
+        }
 
         ClearTarget();
-
         base.Death();
     }
 
     protected override void OnPlayerDeath()
     {
         base.OnPlayerDeath();
-
         ClearTarget();
     }
 }
