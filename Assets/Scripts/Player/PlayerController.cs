@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class PlayerController : Entity, IShoot
 {
     [SerializeField] private PlayerInputs _inputs;
@@ -35,6 +36,16 @@ public class PlayerController : Entity, IShoot
 
         if (_playerAutoAim != null)
             _playerAutoAim.Initialize(muzzle);
+    }
+
+    private void Start()
+    {
+        _inputs.InitializeControlModes();
+    }
+
+    private void OnDestroy()
+    {
+        _inputs.CleanupControlModes();
     }
 
     private void Update()
@@ -124,14 +135,14 @@ public class PlayerController : Entity, IShoot
         if (_activeBarriers >= _maxActiveBarriers)
             return;
 
-        Barrier barrier = _barrierFactory.CreateTyped(_barrierSpawnPoint.position,_barrierSpawnPoint.rotation);
+        Barrier barrier = _barrierFactory.CreateTyped(_barrierSpawnPoint.position, _barrierSpawnPoint.rotation);
 
         if (barrier == null)
             return;
 
         _activeBarriers++;
 
-        barrier.SetOnReturned(() =>{_activeBarriers = Mathf.Max(0, _activeBarriers - 1);});
+        barrier.SetOnReturned(() => { _activeBarriers = Mathf.Max(0, _activeBarriers - 1); });
     }
 
     public override void TakeDamage(int damage)

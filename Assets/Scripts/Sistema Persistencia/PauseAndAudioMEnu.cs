@@ -4,6 +4,10 @@ using UnityEngine.UI;
 
 public class PauseAndAudioMEnu : MonoBehaviour
 {
+    [Header("Modo de Uso")]
+    [Tooltip("Activar si este panel está en el Menú Principal (solo audio, sin pausa ni popup de salida)")]
+    [SerializeField] private bool _isMainMenuOptions = false;
+
     [Header("Paneles")]
     [SerializeField] private GameObject _pausePanel;
 
@@ -20,19 +24,19 @@ public class PauseAndAudioMEnu : MonoBehaviour
     private float _volumeBeforeMute = 1f;
     private bool _isPaused;
 
-    private void Awake()
-    {
-        if (_returnToMenuButton != null)
-        {
-            _returnToMenuButton.onClick.RemoveAllListeners();
-            _returnToMenuButton.onClick.AddListener(SolicitarVolverAlMenu);
-        }
-    }
-
     private void Start()
     {
-        if (_pausePanel != null)
-            _pausePanel.SetActive(false);
+        if (!_isMainMenuOptions)
+        {
+            if (_pausePanel != null)
+                _pausePanel.SetActive(false);
+
+            if (_returnToMenuButton != null)
+            {
+                _returnToMenuButton.onClick.RemoveListener(SolicitarVolverAlMenu);
+                _returnToMenuButton.onClick.AddListener(SolicitarVolverAlMenu);
+            }
+        }
 
         float savedVolume = GameProgressManager.Instance != null
             ? GameProgressManager.Instance.MasterVolume
@@ -94,8 +98,13 @@ public class PauseAndAudioMEnu : MonoBehaviour
         if (popup != null)
         {
             popup.gameObject.SetActive(true);
-            Canvas popupCanvas = popup.GetComponentInParent<Canvas>();
-            if (popupCanvas != null) popupCanvas.sortingOrder = 200;
+
+            Canvas popupCanvas = popup.GetComponentInChildren<Canvas>(true);
+            if (popupCanvas != null)
+            {
+                popupCanvas.gameObject.SetActive(true);
+                popupCanvas.sortingOrder = 200;
+            }
 
             popup.ShowConfirmation(
                 "Volver al Menú Principal",

@@ -31,6 +31,14 @@ public abstract class EnemyBase : Entity, IFactoryProduct
     [Header("UI")]
     [SerializeField] private HealthBarUI _healthBar;
 
+    [Header("Animation")]
+    [SerializeField] protected Animator _spriteAnimator;
+    [SerializeField] private float _moveThreshold = 0.001f;
+
+    private Vector3 _lastPosition;
+    private bool _hasIsMovingParam;
+    private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
+
     protected virtual void OnEnable()
     {
         EventManager.Subscribe<PlayerDiedEvent>(
@@ -48,6 +56,18 @@ public abstract class EnemyBase : Entity, IFactoryProduct
         EventManager.Unsubscribe<PlayerDiedEvent>(
             OnPlayerDiedEvent
         );
+    }
+
+    protected virtual void LateUpdate()
+    {
+        if (!_hasIsMovingParam || _spriteAnimator == null)
+            return;
+
+        float sqrMoved = (transform.position - _lastPosition).sqrMagnitude;
+        bool isMoving = sqrMoved > (_moveThreshold * _moveThreshold);
+
+        _spriteAnimator.SetBool(IsMovingHash, isMoving);
+        _lastPosition = transform.position;
     }
 
     public int GetModifiedDamage(int baseDamage)
@@ -146,6 +166,25 @@ public abstract class EnemyBase : Entity, IFactoryProduct
         {
             AddObserver(_healthBar);
             _healthBar.OnNotify(new HealthData(CurrentLife, MaxLife));
+        }
+
+        if (_spriteAnimator == null)
+            _spriteAnimator = GetComponentInChildren<Animator>(true);
+
+        _lastPosition = transform.position;
+        _hasIsMovingParam = false;
+
+        if (_spriteAnimator != null)
+        {
+            foreach (AnimatorControllerParameter param in _spriteAnimator.parameters)
+            {
+                if (param.nameHash == IsMovingHash && param.type == AnimatorControllerParameterType.Bool)
+                {
+                    _hasIsMovingParam = true;
+                    _spriteAnimator.SetBool(IsMovingHash, false);
+                    break;
+                }
+            }
         }
 
         GetComponent<EnemyTutorialTag>()?.NotifySpawn();

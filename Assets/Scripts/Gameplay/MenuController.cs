@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 public class MenuController : MonoBehaviour
 {
     [Header("Escenas")]
@@ -17,6 +16,9 @@ public class MenuController : MonoBehaviour
     [Header("Submenús (Paneles)")]
     [SerializeField] private GameObject _shopPanel;
     [SerializeField] private GameObject _optionsPanel;
+
+    [Header("Opciones de Control")]
+    [SerializeField] private TMP_Text _currentControlText;
 
     [Header("Tienda (Scroll View)")]
     [SerializeField] private List<ShopItemData> _shopCatalog;
@@ -37,6 +39,7 @@ public class MenuController : MonoBehaviour
         RefreshCoinsUI(currentCoins);
         RefreshEnergyUI();
         RefreshBannerUI();
+        RefreshControlModeUI();
         BuildShopUI();
 
         if (GameProgressManager.Instance != null)
@@ -62,7 +65,10 @@ public class MenuController : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(_levelSelectSceneName);
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(_levelSelectSceneName);
+        else
+            SceneManager.LoadScene(_levelSelectSceneName);
     }
 
     public void OpenShop()
@@ -75,6 +81,7 @@ public class MenuController : MonoBehaviour
     public void OpenOptions()
     {
         CloseAllSubmenus();
+        RefreshControlModeUI();
         if (_optionsPanel != null) _optionsPanel.SetActive(true);
     }
 
@@ -82,6 +89,56 @@ public class MenuController : MonoBehaviour
     {
         if (_shopPanel != null) _shopPanel.SetActive(false);
         if (_optionsPanel != null) _optionsPanel.SetActive(false);
+    }
+
+    public void SelectClassicControl() => SetControlMode(ControlMode.Classic);
+    public void SelectSwipeControl() => SetControlMode(ControlMode.Swipe);
+    public void SelectButtonsControl() => SetControlMode(ControlMode.Buttons);
+
+    private void SetControlMode(ControlMode mode)
+    {
+        ControlSettingsManager.CurrentMode = mode;
+        RefreshControlModeUI();
+    }
+
+    private void RefreshControlModeUI()
+    {
+        if (_currentControlText == null)
+            return;
+
+        switch (ControlSettingsManager.CurrentMode)
+        {
+            case ControlMode.Classic:
+                _currentControlText.text = "Control activo: Clásico";
+                break;
+            case ControlMode.Swipe:
+                _currentControlText.text = "Control activo: Swipe (Deslizar)";
+                break;
+            case ControlMode.Buttons:
+                _currentControlText.text = "Control activo: Botones en pantalla";
+                break;
+        }
+    }
+
+    public void SolicitarResetSaveData()
+    {
+        ConfirmationPopupUI popup = GetOrActivatePopup();
+
+        if (popup != null)
+        {
+            popup.ShowConfirmation(
+                "Borrar Datos de Juego",
+                "¿Estás seguro? Se eliminarán todas tus monedas, mejoras y niveles desbloqueados. Esta acción no se puede deshacer.",
+                onConfirm: ResetSaveData,
+                onCancel: null,
+                confirmLabel: "Borrar todo",
+                cancelLabel: "Cancelar"
+            );
+        }
+        else
+        {
+            ResetSaveData();
+        }
     }
 
     public void ResetSaveData()
@@ -99,6 +156,7 @@ public class MenuController : MonoBehaviour
         }
 
         RefreshEnergyUI();
+        RefreshControlModeUI();
         BuildShopUI();
     }
 
@@ -163,12 +221,57 @@ public class MenuController : MonoBehaviour
 
     private void HandleBuyItem(ShopItemData item)
     {
-        if (GameProgressManager.Instance == null)
+        if (GameProgressManager.Instance == null || item == null)
             return;
 
-        if (GameProgressManager.Instance.TryBuyUpgrade(item.UpgradeId, item.Price))
+        ConfirmationPopupUI popup = GetOrActivatePopup();
+
+        if (popup != null)
+        {
+            string displayName = string.IsNullOrEmpty(item.ItemName) ? item.UpgradeId : item.ItemName;
+
+            popup.ShowConfirmation(
+                "Confirmar Compra",
+                $"¿Quieres comprar {displayName} por {item.Price} monedas?",
+                onConfirm: () => ExecuteBuyItem(item),
+                onCancel: null,
+                confirmLabel: "Comprar",
+                cancelLabel: "Cancelar"
+            );
+        }
+        else
+        {
+            ExecuteBuyItem(item);
+        }
+    }
+
+    private void ExecuteBuyItem(ShopItemData item)
+    {
+        if (GameProgressManager.Instance != null &&
+            GameProgressManager.Instance.TryBuyUpgrade(item.UpgradeId, item.Price))
         {
             RefreshCoinsUI(GameProgressManager.Instance.Coins);
         }
+    }
+
+    private ConfirmationPopupUI GetOrActivatePopup()
+    {
+        ConfirmationPopupUI popup = ConfirmationPopupUI.Instance;
+        if (popup == null)
+            popup = FindFirstObjectByType<ConfirmationPopupUI>(FindObjectsInactive.Include);
+
+        if (popup != null)
+        {
+            popup.gameObject.SetActive(true);
+
+            Canvas popupCanvas = popup.GetComponentInChildren<Canvas>(true);
+            if (popupCanvas != null)
+            {
+                popupCanvas.gameObject.SetActive(true);
+                popupCanvas.sortingOrder = 200;
+            }
+        }
+
+        return popup;
     }
 }

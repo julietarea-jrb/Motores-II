@@ -18,9 +18,6 @@ public class LevelSelectController : MonoBehaviour
     [SerializeField] private TMP_Text _energyText;
     [SerializeField] private TMP_Text _noEnergyWarningText;
 
-    [Header("Pantalla de Carga")]
-    [SerializeField] private LevelLoadingScreen _loadingScreen;
-
     private bool _isStartingLevel;
 
     private void Start()
@@ -108,19 +105,19 @@ public class LevelSelectController : MonoBehaviour
         _isStartingLevel = true;
         LevelSelection.SelectedLevel = level;
 
-        if (_loadingScreen != null)
-        {
-            _loadingScreen.LoadLevelScene(_gameplaySceneName);
-        }
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(_gameplaySceneName);
         else
-        {
             SceneManager.LoadScene(_gameplaySceneName);
-        }
     }
 
     public void BackToMainMenu()
     {
         if (_isStartingLevel) return;
-        SceneManager.LoadScene(_mainMenuSceneName);
+
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(_mainMenuSceneName);
+        else
+            SceneManager.LoadScene(_mainMenuSceneName);
     }
 }

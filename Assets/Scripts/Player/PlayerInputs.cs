@@ -4,17 +4,75 @@ using UnityEngine.InputSystem;
 [System.Serializable]
 public class PlayerInputs
 {
-    [Header("UI Controllers (Mobile)")]
+    [Header("Grupos de UI por Modo de Control")]
+    [SerializeField] private GameObject _classicControlsGroup;
+    [SerializeField] private ButtonsControlInput _buttonsControlInput;
+
+    [Header("UI Controllers - Modo Clásico (Mobile)")]
     [SerializeField] private JoyController _joyController;
     [SerializeField] private HUDButton _shootButtonController;
     [SerializeField] private HUDButton _bombButtonController;
     [SerializeField] private HUDButton _barrierButtonController;
+
+    [Header("Modo Swipe")]
+    [SerializeField] private float _swipeMoveDuration = 0.25f;
 
     [Header("New Input System Controls (PC Testing)")]
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _shootAction;
     [SerializeField] private InputActionReference _bombAction;
     [SerializeField] private InputActionReference _barrierAction;
+
+    private Vector3 _swipeMoveDirection;
+    private float _swipeMoveTimer;
+    private bool _swipeShootPending;
+    private bool _isInitialized;
+
+    public void InitializeControlModes()
+    {
+        if (_isInitialized) return;
+        _isInitialized = true;
+
+        ApplyControlModeUI(ControlSettingsManager.CurrentMode);
+        ControlSettingsManager.OnControlModeChanged += ApplyControlModeUI;
+
+        if (SwipeManager.Instance != null)
+            SwipeManager.Instance.OnSwipe += HandleSwipe;
+    }
+
+    public void CleanupControlModes()
+    {
+        if (!_isInitialized) return;
+        _isInitialized = false;
+
+        ControlSettingsManager.OnControlModeChanged -= ApplyControlModeUI;
+
+        if (SwipeManager.Instance != null)
+            SwipeManager.Instance.OnSwipe -= HandleSwipe;
+    }
+
+    public void ApplyControlModeUI(ControlMode mode)
+    {
+        if (_classicControlsGroup != null)
+            _classicControlsGroup.SetActive(mode == ControlMode.Classic);
+
+        if (_buttonsControlInput != null)
+            _buttonsControlInput.gameObject.SetActive(mode == ControlMode.Buttons);
+
+        _swipeMoveDirection = Vector3.zero;
+        _swipeMoveTimer = 0f;
+        _swipeShootPending = false;
+    }
+
+    private void HandleSwipe(SwipeData data)
+    {
+        if (ControlSettingsManager.CurrentMode != ControlMode.Swipe)
+            return;
+
+        _swipeMoveDirection = new Vector3(data.swipeDir.x, 0f, data.swipeDir.y).normalized;
+        _swipeMoveTimer = _swipeMoveDuration;
+        _swipeShootPending = true;
+    }
 
     public void EnableActions()
     {
@@ -35,56 +93,83 @@ public class PlayerInputs
     {
         get
         {
-            if (Keyboard.current != null)
+            if (!_isInitialized)
+                InitializeControlModes();
+
+            // Soporte teclado en PC para pruebas rápidas en cualquier modo
+            Vector3 keyboardDir = GetKeyboardMovement();
+            if (keyboardDir != Vector3.zero)
+                return keyboardDir;
+
+            switch (ControlSettingsManager.CurrentMode)
             {
-                float x = 0f;
-                float z = 0f;
+                case ControlMode.Buttons:
+                    if (_buttonsControlInput != null)
+                    {
+                        Vector2 btnMove = _buttonsControlInput.MoveInput;
+                        return new Vector3(btnMove.x, 0f, btnMove.y);
+                    }
+                    return Vector3.zero;
 
-                if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) z += 1f;
-                if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) z -= 1f;
-                if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) x -= 1f;
-                if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) x += 1f;
+                case ControlMode.Swipe:
+                    if (_swipeMoveTimer > 0f)
+                    {
+                        _swipeMoveTimer -= Time.deltaTime;
+                        return _swipeMoveDirection;
+                    }
+                    return Vector3.zero;
 
-                if (x != 0f || z != 0f)
-                {
-                    Debug.Log($"[TECLADO] x={x}, z={z}");
-                    return new Vector3(x, 0f, z).normalized;
-                }
+                case ControlMode.Classic:
+                default:
+                    if (_joyController != null)
+                    {
+                        Vector3 joyDir = _joyController.GetMoveDir();
+                        if (joyDir.z == 0f && joyDir.y != 0f)
+                            return new Vector3(joyDir.x, 0f, joyDir.y);
+
+                        return joyDir;
+                    }
+                    return Vector3.zero;
             }
-            else
-            {
-                Debug.LogWarning("[TECLADO] Keyboard.current es NULL");
-            }
-
-            if (_moveAction != null && _moveAction.action != null)
-            {
-                if (!_moveAction.action.enabled)
-                    _moveAction.action.Enable();
-
-                Vector2 moveValue = _moveAction.action.ReadValue<Vector2>();
-
-                if (moveValue.sqrMagnitude > 0.01f)
-                    return new Vector3(moveValue.x, 0f, moveValue.y).normalized;
-            }
-
-            if (_joyController != null)
-            {
-                Vector3 joyDir = _joyController.GetMoveDir();
-
-                if (joyDir.z == 0f && joyDir.y != 0f)
-                    return new Vector3(joyDir.x, 0f, joyDir.y);
-
-                return joyDir;
-            }
-
-            return Vector3.zero;
         }
+    }
+
+    private Vector3 GetKeyboardMovement()
+    {
+        if (Keyboard.current != null)
+        {
+            float x = 0f;
+            float z = 0f;
+
+            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) z += 1f;
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) z -= 1f;
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) x -= 1f;
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) x += 1f;
+
+            if (x != 0f || z != 0f)
+                return new Vector3(x, 0f, z).normalized;
+        }
+
+        if (_moveAction != null && _moveAction.action != null)
+        {
+            if (!_moveAction.action.enabled)
+                _moveAction.action.Enable();
+
+            Vector2 moveValue = _moveAction.action.ReadValue<Vector2>();
+            if (moveValue.sqrMagnitude > 0.01f)
+                return new Vector3(moveValue.x, 0f, moveValue.y).normalized;
+        }
+
+        return Vector3.zero;
     }
 
     public bool isShootTriggered
     {
         get
         {
+            if (!_isInitialized)
+                InitializeControlModes();
+
             bool pcShoot = false;
 
             if (_shootAction != null && _shootAction.action != null)
@@ -95,16 +180,35 @@ public class PlayerInputs
                 pcShoot = _shootAction.action.IsPressed();
             }
 
-            if (!pcShoot)
+            if (!pcShoot && ControlSettingsManager.CurrentMode != ControlMode.Swipe)
             {
                 bool spacePressed = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
                 bool mousePressed = Mouse.current != null && Mouse.current.leftButton.isPressed;
                 pcShoot = spacePressed || mousePressed;
             }
 
-            bool mobileShoot = _shootButtonController != null && _shootButtonController.IsPressed();
+            bool modeShoot = false;
+            switch (ControlSettingsManager.CurrentMode)
+            {
+                case ControlMode.Buttons:
+                    modeShoot = _buttonsControlInput != null && _buttonsControlInput.IsShooting;
+                    break;
 
-            return pcShoot || mobileShoot;
+                case ControlMode.Swipe:
+                    if (_swipeShootPending)
+                    {
+                        _swipeShootPending = false;
+                        modeShoot = true;
+                    }
+                    break;
+
+                case ControlMode.Classic:
+                default:
+                    modeShoot = _shootButtonController != null && _shootButtonController.IsPressed();
+                    break;
+            }
+
+            return pcShoot || modeShoot;
         }
     }
 

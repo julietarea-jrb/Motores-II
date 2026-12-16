@@ -39,4 +39,4 @@ MonoBehaviour:
     - EnemyPrefab: {fileID: 7834025127412502579, guid: 2261075102a936647bb067d296752fd6, type: 3}
       Weight: 30
   EnemyHealthMultiplier: 1
-  CoinsReward: 50
+  CoinsReward: 100

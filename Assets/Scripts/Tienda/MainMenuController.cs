@@ -43,7 +43,11 @@ public class MainMenuController : MonoBehaviour
             Destroy(GameProgressManager.Instance.gameObject);
         }
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        if (SceneLoader.Instance != null)
+            SceneLoader.Instance.LoadScene(currentScene);
+        else
+            SceneManager.LoadScene(currentScene);
     }
 
     public void SolicitarCompraTienda(string itemName, int price, Action onPurchaseSuccess)
