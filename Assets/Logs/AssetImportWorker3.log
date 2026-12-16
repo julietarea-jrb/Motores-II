@@ -1,0 +1,822 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.0/staging' branch; Version is '6000.0.62f1 (f99f05b3e950) revision 16359173'; Using compiler version '193933523'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Nahuel" at "2026-12-16T13:26:27.6547388Z"
+OS: 'Windows 11  (10.0.26300) 64bit Core' Language: 'es' Physical Memory: 15759 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+Date: 2026-12-16T13:26:27Z
+
+COMMAND LINE ARGUMENTS:
+B:\6000.0.62f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker3
+-projectPath
+B:/GithubProgects/Motores-II-main/Motores-II-main
+-logFile
+Logs/AssetImportWorker3.log
+-srvPort
+64360
+-licensingIpc
+LicenseClient-Nahuel
+-job-worker-count
+5
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: B:/GithubProgects/Motores-II-main/Motores-II-main
+B:/GithubProgects/Motores-II-main/Motores-II-main
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [10400]  Target information:
+
+Player connection [10400]  * "[IP] 192.168.1.15 [Port] 0 [Flags] 2 [Guid] 2143235465 [EditorId] 2143235465 [Version] 1048832 [Id] WindowsEditor(7,OneKEKEafterAnother) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [10400] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [10400] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 5
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 19104, path: "B:/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              3edf04901c674d0aa5b77574b6558113
+  Correlation Id:          b98868d22c533d1fa52551ae493a3773
+  External correlation Id: 6522433341753673679
+  Machine Id:              /Snou8J/bG4CZ5D+3n8RFHile0s=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Nahuel" (connect: 0.00s, validation: 0.00s, handshake: 0.08s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Nahuel-notifications" at "2026-12-16T13:26:27.7334303Z"
+[Licensing::Module] Licensing Background thread has ended after 0.08s
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 4.64 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.62f1 (f99f05b3e950)
+[Subsystems] Discovering subsystems at path B:/6000.0.62f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path B:/GithubProgects/Motores-II-main/Motores-II-main/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 2060 SUPER (ID=0x1f06)
+    Vendor:   NVIDIA
+    VRAM:     8006 MB
+    Driver:   32.0.16.1088
+Initialize mono
+Mono path[0] = 'B:/6000.0.62f1/Editor/Data/Managed'
+Mono path[1] = 'B:/6000.0.62f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'B:/6000.0.62f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56144
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674092070329-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Register platform support module: B:/6000.0.62f1/Editor/Data/PlaybackEngines/VisionOSPlayer/UnityEditor.VisionOS.Extensions.dll
+Register platform support module: B:/6000.0.62f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: B:/6000.0.62f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Register platform support module: B:/6000.0.62f1/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Register platform support module: B:/6000.0.62f1/Editor/Data/PlaybackEngines/AppleTVSupport/UnityEditor.AppleTV.Extensions.dll
+Registered in 0.011787 seconds.
+- Loaded All Assemblies, in  0.451 seconds
+[usbmuxd] Start listen thread
+[usbmuxd] Listen thread started
+Native extension for AppleTV target not found
+[usbmuxd] Start listen thread
+[usbmuxd] Listen thread started
+Native extension for iOS target not found
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 291 ms
+Native extension for WindowsStandalone target not found
+Failed to load: B:/6000.0.62f1/Editor/Data/PlaybackEngines/VisionOSPlayer\x64\UnityEditor.VisionOS.Native.dll
+Native extension for VisionOS target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.704 seconds
+Domain Reload Profiling: 1156ms
+	BeginReloadAssembly (162ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (40ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (56ms)
+	LoadAllAssembliesAndSetupDomain (180ms)
+		LoadAssemblies (163ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (174ms)
+			TypeCache.Refresh (173ms)
+				TypeCache.ScanAssembly (159ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (705ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (649ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (395ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (68ms)
+			ProcessInitializeOnLoadAttributes (119ms)
+			ProcessInitializeOnLoadMethodAttributes (61ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+Symbol file LoadedFromMemory is not a mono symbol file
+- Loaded All Assemblies, in  0.966 seconds
+Refreshing native plugins compatible for Editor in 1.97 ms, found 3 plugins.
+Native extension for AppleTV target not found
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Failed to load: B:/6000.0.62f1/Editor/Data/PlaybackEngines/VisionOSPlayer\x64\UnityEditor.VisionOS.Native.dll
+Native extension for VisionOS target not found
+Refreshing native plugins compatible for Editor in 2.23 ms, found 3 plugins.
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.836 seconds
+Domain Reload Profiling: 1802ms
+	BeginReloadAssembly (213ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (7ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (31ms)
+	RebuildCommonClasses (43ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (49ms)
+	LoadAllAssembliesAndSetupDomain (648ms)
+		LoadAssemblies (455ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (316ms)
+			TypeCache.Refresh (234ms)
+				TypeCache.ScanAssembly (214ms)
+			BuildScriptInfoCaches (66ms)
+			ResolveRequiredComponents (12ms)
+	FinalizeReload (837ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (619ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (24ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (130ms)
+			ProcessInitializeOnLoadAttributes (397ms)
+			ProcessInitializeOnLoadMethodAttributes (62ms)
+			AfterProcessingInitializeOnLoad (2ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (6ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.27 seconds
+Refreshing native plugins compatible for Editor in 2.22 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7117 unused Assets / (4.5 MB). Loaded Objects now: 7819.
+Memory consumption went from 136.2 MB to 131.7 MB.
+Total: 9.558500 ms (FindLiveObjects: 0.850100 ms CreateObjectMapping: 0.829800 ms MarkObjects: 5.034900 ms  DeleteObjects: 2.841400 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 1312.544203 seconds.
+  path: Assets/Art/fungus.jpg
+  artifactKey: Guid(4f9a04c8b63eeaf4da860d9536fb7df0) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/fungus.jpg using Guid(4f9a04c8b63eeaf4da860d9536fb7df0) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '7b284d09e1c32943f03d863e93c363f5') in 0.3004043 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000042 seconds.
+  path: Assets/Scripts/Ads/SimulatedAdController.cs
+  artifactKey: Guid(ed5ddb5889be50e47a49ebddabd5e4f9) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Ads/SimulatedAdController.cs using Guid(ed5ddb5889be50e47a49ebddabd5e4f9) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'bb7b9d71348d03b99888948df9eaf1af') in 0.0122713 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Scripts/Sistema Persistencia/PauseAndAudioMEnu.cs
+  artifactKey: Guid(834cf9f630476464297a540394e857f7) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Sistema Persistencia/PauseAndAudioMEnu.cs using Guid(834cf9f630476464297a540394e857f7) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '507eebd86aaae4ebe8809f79878fd226') in 0.0111695 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Settings/PC_RPAsset.asset
+  artifactKey: Guid(4b83569d67af61e458304325a23e5dfd) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Settings/PC_RPAsset.asset using Guid(4b83569d67af61e458304325a23e5dfd) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6bdd8d5986cfec6fce0ec0e28294f09b') in 0.0681699 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Scenes/LevelSelect.unity
+  artifactKey: Guid(1a90a050172159e43b0b1b21a0bbcf6f) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scenes/LevelSelect.unity using Guid(1a90a050172159e43b0b1b21a0bbcf6f) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '77b0d64300f4911ff68adcc48929fb7b') in 0.0380172 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/Scripts/Player/PlayerDiedEvent.cs
+  artifactKey: Guid(cc3409d9a77a4db44926b1e834956abb) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Player/PlayerDiedEvent.cs using Guid(cc3409d9a77a4db44926b1e834956abb) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6565391ae6cd9f2626278a9b109122a5') in 0.0358446 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Prefabs/Enemigos/Short Distance.prefab
+  artifactKey: Guid(2261075102a936647bb067d296752fd6) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Prefabs/Enemigos/Short Distance.prefab using Guid(2261075102a936647bb067d296752fd6) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8b16715eac3407599ed53a8db5043059') in 0.1916685 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 43
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000040 seconds.
+  path: Assets/Scripts/Gameplay/LevelLoadingScreen.cs
+  artifactKey: Guid(ec11b99c65b676d4db0b642c14f9bd92) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Gameplay/LevelLoadingScreen.cs using Guid(ec11b99c65b676d4db0b642c14f9bd92) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8ff59ab495ab4f5ea39afa3a1021d8d9') in 0.0139999 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Settings/Mobile_Renderer.asset
+  artifactKey: Guid(65bc7dbf4170f435aa868c779acfb082) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Settings/Mobile_Renderer.asset using Guid(65bc7dbf4170f435aa868c779acfb082) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f431138310ab29a51e58ce08e292d3fd') in 0.0567477 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Scripts/Observer/IObservable.cs
+  artifactKey: Guid(1b251de6aa7473343b4adff644cfbf56) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Observer/IObservable.cs using Guid(1b251de6aa7473343b4adff644cfbf56) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '0468954bfa3323410603bb2492738ea0') in 0.0124322 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Materials/lizardo.mat
+  artifactKey: Guid(08d93a27113087045ab7fe12a6ef1fdc) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Materials/lizardo.mat using Guid(08d93a27113087045ab7fe12a6ef1fdc) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '29c5b93856e38f25e95d355a378f8f92') in 0.0376075 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Scripts/barrier/Barrier.cs
+  artifactKey: Guid(ea9321433cd245a4381bc3e027f4e20b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/barrier/Barrier.cs using Guid(ea9321433cd245a4381bc3e027f4e20b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6ceac5dc903ca802585bd8afc6595534') in 0.0126127 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Scripts/DataLevels/Level02.asset
+  artifactKey: Guid(4e0ea9a4b24c1b743b8c917cdcb08633) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/DataLevels/Level02.asset using Guid(4e0ea9a4b24c1b743b8c917cdcb08633) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'e8c77dd4a3d6c49f8920c20016fe59c9') in 0.0653893 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 116
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000035 seconds.
+  path: Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt
+  artifactKey: Guid(fade42e8bc714b018fac513c043d323b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt using Guid(fade42e8bc714b018fac513c043d323b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'a1284fba788949d37637d711c3bbe8ad') in 0.0235263 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/UI scripts/HealthBar.cs
+  artifactKey: Guid(11d3a448530175646a02330f8e55f757) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/UI scripts/HealthBar.cs using Guid(11d3a448530175646a02330f8e55f757) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'dec37c851a2f31531073e271e22fa70d') in 0.0130297 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Scripts/Sistema Persistencia/GameplayDebugTester.cs
+  artifactKey: Guid(886075e593642cc418fdef59b06cc1a3) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Sistema Persistencia/GameplayDebugTester.cs using Guid(886075e593642cc418fdef59b06cc1a3) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'b637b1192fc3ce603a12352461bd5d2c') in 0.0128038 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Scripts/Enemies/ArcherEnemy.cs
+  artifactKey: Guid(6e022ad4c6ef4ab40824dd619a5a5dad) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Enemies/ArcherEnemy.cs using Guid(6e022ad4c6ef4ab40824dd619a5a5dad) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '64dd3af6c6ad3dbe52339db5d9808b49') in 0.0119791 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Sounds/MusicaMovidaDeFondo.mp3
+  artifactKey: Guid(2205a3c126a92c9438bb9e4a3839cc9e) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Sounds/MusicaMovidaDeFondo.mp3 using Guid(2205a3c126a92c9438bb9e4a3839cc9e) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '79fcd809da302863c3996bf3a18d86c5') in 0.0439532 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+  artifactKey: Guid(fe393ace9b354375a9cb14cdbbc28be4) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader using Guid(fe393ace9b354375a9cb14cdbbc28be4) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4f9ccf039dce8471f61fef2135755cf0') in 0.0168179 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader
+  artifactKey: Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader using Guid(c8d12adcee749c344b8117cf7c7eb912) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '191d7174fcc699b7ff5aae58bae406ad') in 0.0114826 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader
+  artifactKey: Guid(f7ada0af4f174f0694ca6a487b8f543d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader using Guid(f7ada0af4f174f0694ca6a487b8f543d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3b4cf61c048b518affd1cc932d6262e5') in 0.1455058 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Settings/DefaultVolumeProfile.asset
+  artifactKey: Guid(ab09877e2e707104187f6f83e2f62510) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Settings/DefaultVolumeProfile.asset using Guid(ab09877e2e707104187f6f83e2f62510) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '27abb4e90b917b1ac16f5e07da9310b7') in 0.1726649 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/TutorialInfo/Icons/URP.png
+  artifactKey: Guid(727a75301c3d24613a3ebcec4a24c2c8) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TutorialInfo/Icons/URP.png using Guid(727a75301c3d24613a3ebcec4a24c2c8) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'acc2884bc26994fd4a40be256a471d63') in 0.0194512 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Art/Tree/source/tree-maple-low-poly-Anim.fbx
+  artifactKey: Guid(cb853fc002cb19a41b1a4a4165f23e69) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Tree/source/tree-maple-low-poly-Anim.fbx using Guid(cb853fc002cb19a41b1a4a4165f23e69) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'c2feb138e0232c7329ba2e51d4441082') in 0.0610627 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 34
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000073 seconds.
+  path: Assets/Sounds/Cómo funciona el proyecto.docx
+  artifactKey: Guid(d454b214308b01949995d4b6a54193b5) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Sounds/Cómo funciona el proyecto.docx using Guid(d454b214308b01949995d4b6a54193b5) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'a6cc5b0cfba1bf5171c9169cd1922e5d') in 0.0134861 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc
+  artifactKey: Guid(3997e2241185407d80309a82f9148466) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc using Guid(3997e2241185407d80309a82f9148466) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '27ba2550dec0acb0eee5886ccadf0fbf') in 0.0386523 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Scripts/Talismans/TalismanSystem.cs
+  artifactKey: Guid(d72ed9a3a5675ad43a94a6bde96b3fef) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Talismans/TalismanSystem.cs using Guid(d72ed9a3a5675ad43a94a6bde96b3fef) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'bde3bb454c310fbbe2c2ce410bdecb67') in 0.0142115 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+  artifactKey: Guid(18dc0cd2c080841dea60987a38ce93fa) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Settings/UniversalRenderPipelineGlobalSettings.asset using Guid(18dc0cd2c080841dea60987a38ce93fa) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '899e6f6524b07a9b939f9fa29814b467') in 0.0915727 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Scripts/Player/AutoAim/PlayerAutoAim.cs
+  artifactKey: Guid(5a9efb2b1b707c64caa08459011ccf5d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Player/AutoAim/PlayerAutoAim.cs using Guid(5a9efb2b1b707c64caa08459011ccf5d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3a5457d616a3e6ad6760fa72a1b7d127') in 0.0141983 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Scripts/Enemies/BehaviourTree/INode.cs
+  artifactKey: Guid(d954617804f411f42b725cb84907a9ad) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Enemies/BehaviourTree/INode.cs using Guid(d954617804f411f42b725cb84907a9ad) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '9a8c8d5f3a66929e8550b6c836c2cfb1') in 0.0125015 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader
+  artifactKey: Guid(85187c2149c549c5b33f0cdb02836b17) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader using Guid(85187c2149c549c5b33f0cdb02836b17) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'c07d9f9f926ee38c783dae622b328bf5') in 0.013057 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Art/Shaders/viñeta blurr mat.mat
+  artifactKey: Guid(03f05812ca8f6a94d881bf27e8e8a637) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Shaders/viñeta blurr mat.mat using Guid(03f05812ca8f6a94d881bf27e8e8a637) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f9e8c20a0ee58323e271aa4bc019d818') in 0.014984 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Scripts/Sistema Persistencia/LevelData.cs
+  artifactKey: Guid(6275844b739262048a981bf611689d92) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Sistema Persistencia/LevelData.cs using Guid(6275844b739262048a981bf611689d92) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '831bdcea58aa2d1dd0644d581e569ecf') in 0.0545305 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Scripts/Shooting/ArcherShoot/Arrow.cs
+  artifactKey: Guid(4f1ce91073a773442bdf7708ae8c40ec) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Shooting/ArcherShoot/Arrow.cs using Guid(4f1ce91073a773442bdf7708ae8c40ec) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'd2539f17c00acac4452f10f8f66cc616') in 0.0116868 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Scripts/Talismans/core/TalismanDefinition.cs
+  artifactKey: Guid(1571eab1582fee74999275db5613c94f) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Talismans/core/TalismanDefinition.cs using Guid(1571eab1582fee74999275db5613c94f) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '1814ebce50b52d24eef50158d84e10a0') in 0.011167 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Scripts/Shooting/PlayerShoot/BulletPool.cs
+  artifactKey: Guid(54d19e38e74dccc4c9538c92a03697b9) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Shooting/PlayerShoot/BulletPool.cs using Guid(54d19e38e74dccc4c9538c92a03697b9) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'fc4c422946d9696a73e7180fa52fe216') in 0.0117898 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Scripts/Shooting/PlayerShoot/FactoryBase.cs
+  artifactKey: Guid(6d6c5340b1edc274d9b6b9ea55499e1a) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Shooting/PlayerShoot/FactoryBase.cs using Guid(6d6c5340b1edc274d9b6b9ea55499e1a) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'ac5176feeb3932455beb0aa46f963327') in 0.014477 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Scripts/Talismans/effect/LifeTalismanEffect.cs
+  artifactKey: Guid(fd373810187a9694d8208502339b6fa8) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Talismans/effect/LifeTalismanEffect.cs using Guid(fd373810187a9694d8208502339b6fa8) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '9c601d5efe7f669bb31d84f4581001ac') in 0.0126561 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000035 seconds.
+  path: Assets/Art/Shaders/Nubosidad.shadergraph
+  artifactKey: Guid(380d28098e3f8d344972cad4f15425a2) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Shaders/Nubosidad.shadergraph using Guid(380d28098e3f8d344972cad4f15425a2) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '956d459746dbdbeb48a4d7b864c414e2') in 0.0160706 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_up.png
+  artifactKey: Guid(df73a5b6a8127ff40a8c6840516304de) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_up.png using Guid(df73a5b6a8127ff40a8c6840516304de) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'd1cac618a08c3be24ab1557d2a1568a3') in 0.137132 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/Art/Texturas/Textures/Grass/Grass_normal/Grass_normal_down.png
+  artifactKey: Guid(3d7e23f397bd4e347bc2a33df00d0897) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Texturas/Textures/Grass/Grass_normal/Grass_normal_down.png using Guid(3d7e23f397bd4e347bc2a33df00d0897) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '50e9412c1d65f372f382b876d67a3264') in 0.0620938 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/Prefabs/talismans/talisman mat.mat
+  artifactKey: Guid(f3096e58df5de644ea1a586f1eb02046) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Prefabs/talismans/talisman mat.mat using Guid(f3096e58df5de644ea1a586f1eb02046) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'fc5fae9a388a43dfb30158c9a0eb405c') in 0.0289538 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Scripts/Spawns/EventManager.cs
+  artifactKey: Guid(9edf7645bdf89c640888a2a88cee7a15) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Spawns/EventManager.cs using Guid(9edf7645bdf89c640888a2a88cee7a15) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '7009afd283256908053185643c09673d') in 0.0137883 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Scripts/Gameplay/LevelSelectController.cs
+  artifactKey: Guid(34a40487532e980449b821b6fb0f4d12) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Gameplay/LevelSelectController.cs using Guid(34a40487532e980449b821b6fb0f4d12) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '2e105af6bdf6d85e885713b2e849249f') in 0.0150572 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000095 seconds.
+  path: Assets/Scripts/Shooting/PlayerShoot/PooledFactory.cs
+  artifactKey: Guid(4154b5bed63201a4abc5f619fa253e79) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Shooting/PlayerShoot/PooledFactory.cs using Guid(4154b5bed63201a4abc5f619fa253e79) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '7b0519619eff135e5afafc451fd3e715') in 0.0163603 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/Scripts/Observer/IObserve.cs
+  artifactKey: Guid(881ed1c868373d74596f6747f6d6bb6b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Observer/IObserve.cs using Guid(881ed1c868373d74596f6747f6d6bb6b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '330052c644aae6812d9441754abaaf5b') in 0.0118867 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Scripts/Spawns/WaveHUD.cs
+  artifactKey: Guid(40028372b81fd1648b8fd989322a04d8) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Spawns/WaveHUD.cs using Guid(40028372b81fd1648b8fd989322a04d8) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6f7020adf6c3c403917a317dfb2c38b2') in 0.0200628 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Art/Player/grass.mat
+  artifactKey: Guid(1d968c78b4510ca499b3d57b09eb5fc8) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Player/grass.mat using Guid(1d968c78b4510ca499b3d57b09eb5fc8) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'e458794fc6f5c5cfd4df0774589900de') in 0.0145529 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_left.png
+  artifactKey: Guid(2d46fcecf861db146a6a331115071f0e) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_left.png using Guid(2d46fcecf861db146a6a331115071f0e) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4d392403244c66287275d0795a7e151e') in 0.258283 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000039 seconds.
+  path: Assets/Scripts/Entity/Entity.cs
+  artifactKey: Guid(d4e91759d36192144be43508982a003d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Entity/Entity.cs using Guid(d4e91759d36192144be43508982a003d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'fc538ce64c8dae39086720402516affc') in 0.0217011 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Scripts/Gameplay/TutorialCompletedEvent.cs
+  artifactKey: Guid(ede2d8ffdc6b82d43b91496ce8bdf114) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Gameplay/TutorialCompletedEvent.cs using Guid(ede2d8ffdc6b82d43b91496ce8bdf114) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '2fec6bf0d8444330a5a7258185dab29d') in 0.0128985 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Scripts/Enemies/HealerHUD.cs
+  artifactKey: Guid(a471d8412ba54e04593a38936742e0a3) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Enemies/HealerHUD.cs using Guid(a471d8412ba54e04593a38936742e0a3) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '39d0ca6c0e88b7e3c950a06342e58688') in 0.0149573 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader
+  artifactKey: Guid(0178fcb869bafef4690d177d31d17db8) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader using Guid(0178fcb869bafef4690d177d31d17db8) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '5cffc22ff38eda575b59e593bee374f8') in 0.0168074 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000046 seconds.
+  path: Assets/Scripts/Enemies/BehaviourTree/SequenceNode.cs
+  artifactKey: Guid(f2bf50f81eadd6849a6b36a4fecee908) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Enemies/BehaviourTree/SequenceNode.cs using Guid(f2bf50f81eadd6849a6b36a4fecee908) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '294aa0f6d2e25d2996bfde952ddcafc8') in 0.0283709 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Scripts/Tutorial level/TutorialManager.cs
+  artifactKey: Guid(d89aae9be935b51469add7133637d43f) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Tutorial level/TutorialManager.cs using Guid(d89aae9be935b51469add7133637d43f) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '9413592ef86c670f15dad13cd06561cb') in 0.0271438 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Scenes/Game/Main Camera Profile.asset
+  artifactKey: Guid(fc23824311b245d45b414c4af02f7018) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scenes/Game/Main Camera Profile.asset using Guid(fc23824311b245d45b414c4af02f7018) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'fd71d19cc50ecb7f5c26ade2abb3f70c') in 0.0214403 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 5
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Scripts/Talismans/effect/LifeTalismanEffect.asset
+  artifactKey: Guid(59f192e1bf1aaaa4d845cabdeff9635b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Talismans/effect/LifeTalismanEffect.asset using Guid(59f192e1bf1aaaa4d845cabdeff9635b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3553f1573c5ed8939d1cc3f469e6508b') in 0.0204212 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/Prefabs/Enemigos/Healer.prefab
+  artifactKey: Guid(c14d7f7e5eaf15f4180562542e7fef90) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Prefabs/Enemigos/Healer.prefab using Guid(c14d7f7e5eaf15f4180562542e7fef90) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'e7df35454e47790fcfb4f5d814b590e1') in 0.0859822 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 47
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Scripts/Player/PlayerMovement.cs
+  artifactKey: Guid(37c4d9968c1f2824897c95dc7a0e2d6a) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Player/PlayerMovement.cs using Guid(37c4d9968c1f2824897c95dc7a0e2d6a) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '963ae35497cb34878668381ac1ef2e2e') in 0.0137762 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Sounds/Danioloop.mp3
+  artifactKey: Guid(a5e7cf7f38ca4274a96908d141fb67c2) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Sounds/Danioloop.mp3 using Guid(a5e7cf7f38ca4274a96908d141fb67c2) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'c542d50702c4b926662fdf453bbc5017') in 0.0561556 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader
+  artifactKey: Guid(a02a7d8c237544f1962732b55a9aebf1) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader using Guid(a02a7d8c237544f1962732b55a9aebf1) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'bdf96b4663b26c0c6e1a13e2de13f040') in 0.0483229 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_down.png
+  artifactKey: Guid(9234305f12ded3442b911c3ff978d340) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Art/Texturas/Textures/Grass/Grass_darked/Grass_darked_down.png using Guid(9234305f12ded3442b911c3ff978d340) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '956e6e5c061d2c0e3054995fb8ae4afa') in 0.1402302 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Scripts/Player/PlayerInputs.cs
+  artifactKey: Guid(ccb1ef703c559854ba1446364f707d0e) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Player/PlayerInputs.cs using Guid(ccb1ef703c559854ba1446364f707d0e) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '199f01cd27ec496aed61337966e69f77') in 0.0378753 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/TutorialInfo/Layout.wlt
+  artifactKey: Guid(eabc9546105bf4accac1fd62a63e88e6) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TutorialInfo/Layout.wlt using Guid(eabc9546105bf4accac1fd62a63e88e6) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '108fad560d1ef6ce52685efd0f586afa') in 0.0134535 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000021 seconds.
+  path: Assets/TextMesh Pro/Sprites/EmojiOne.png
+  artifactKey: Guid(dffef66376be4fa480fb02b19edbe903) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne.png using Guid(dffef66376be4fa480fb02b19edbe903) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3e7b1c34cef2d89ba9057d612e56fcde') in 0.0516038 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/Prefabs/proyectiles/arrow.mat
+  artifactKey: Guid(2faac90f7ec75b64b93dde533c9b2f6b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Prefabs/proyectiles/arrow.mat using Guid(2faac90f7ec75b64b93dde533c9b2f6b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8f76e6b6313fdc4f93066b93cdbca894') in 0.0163976 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Scripts/VFX scripts/LastCurseEffectsController.cs
+  artifactKey: Guid(96e52380530d4494abd9f598a3af9761) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/VFX scripts/LastCurseEffectsController.cs using Guid(96e52380530d4494abd9f598a3af9761) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'd625bc218dc51f859e5893f6300e8dfa') in 0.0173287 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Scripts/Enemies/BehaviourTree/ActionNode.cs
+  artifactKey: Guid(ea5f7ba44cd3d00409b7f686670df620) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Enemies/BehaviourTree/ActionNode.cs using Guid(ea5f7ba44cd3d00409b7f686670df620) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4322e12cea40fe318b0213c8ddbce8ea') in 0.015249 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Scripts/Player/PlayerController.cs
+  artifactKey: Guid(1dcab0613335fe64186eddcaf8f81dd1) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Player/PlayerController.cs using Guid(1dcab0613335fe64186eddcaf8f81dd1) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f16cf7930a95fb40f8f690fdc4f95814') in 0.015399 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Sounds/Deathsound.mp3
+  artifactKey: Guid(70e7362c544aae54781f52a7c49206af) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Sounds/Deathsound.mp3 using Guid(70e7362c544aae54781f52a7c49206af) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '2ea7242ae6a4736bd9dbe31adce5c829') in 0.0532716 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/Scripts/Spawns/EnemyPool.cs
+  artifactKey: Guid(de95e9d421620a94f9da88795d5af57d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Spawns/EnemyPool.cs using Guid(de95e9d421620a94f9da88795d5af57d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '591d3e7390f40bd496d592f9ad191e30') in 0.0135912 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000050 seconds.
+  path: Assets/Scripts/Spawns/WaveManager.cs
+  artifactKey: Guid(e5172483bc68b2f4f992bca1503b6a42) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scripts/Spawns/WaveManager.cs using Guid(e5172483bc68b2f4f992bca1503b6a42) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'e759e33f45dcfaa05b1bc091d5154c0c') in 0.0166767 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+  artifactKey: Guid(e3265ab4bf004d28a9537516768c1c75) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Fonts/LiberationSans.ttf using Guid(e3265ab4bf004d28a9537516768c1c75) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '14f1d6a2e72cec0cef6439fa073f590f') in 0.0331576 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0

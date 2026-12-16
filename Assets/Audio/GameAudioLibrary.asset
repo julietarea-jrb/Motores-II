@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b4b493007d2fa840b468f7ea6a336c4, type: 3}
+  m_Name: GameAudioLibrary
+  m_EditorClassIdentifier: 
+  SceneMusics:
+  - SceneName: MainMenu
+    Music: {fileID: 8300000, guid: ddd0f99883a850245a86910422f965c1, type: 3}
+  - SceneName: Nivel1
+    Music: {fileID: 8300000, guid: 2205a3c126a92c9438bb9e4a3839cc9e, type: 3}
+  PlayerShoot: {fileID: 8300000, guid: 6ad963d0280a18d4ea4285ff0a4e627a, type: 3}
+  UIButtonClick: {fileID: 8300000, guid: a91c02f5176256f43bc893ede70b3b40, type: 3}
+  EnemyDeath: {fileID: 8300000, guid: 70e7362c544aae54781f52a7c49206af, type: 3}
+  EnemyDamageToTree: {fileID: 0}
+  EnemyCurse: {fileID: 0}
